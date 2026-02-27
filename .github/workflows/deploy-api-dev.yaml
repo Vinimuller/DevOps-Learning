@@ -1,0 +1,81 @@
+name: Deploy API | Dev
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  AWS_REGION: "us-east-1"
+
+jobs:
+  build-ecr:
+    runs-on: ubuntu-latest
+    env:
+      ROLE_ARN: ${{ secrets.AWS_DEPLOY_ROLE_ARN }} # Deploy API Role created by terraform's bootstrap
+      REPOSITORY: "devops-vini-repo-dev" # Repository name created by terraform
+      ENVIRONMENT: "dev"
+      WORKING_DIR: "app/"
+    defaults:
+      run:
+        working-directory: ${{ env.WORKING_DIR }}
+    outputs:
+      registry: ${{ steps.login-ecr.outputs.registry }}
+      image_tag: ${{ steps.build.outputs.image_tag }}
+      image_uri: ${{ steps.build.outputs.image_uri }}
+    steps:
+      - uses: actions/checkout@v5.0.0
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4.3.1
+        with:
+          role-to-assume: ${{env.ROLE_ARN}}
+          aws-region: ${{env.AWS_REGION}}
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build, tag, and push docker image to Amazon ECR
+        id: build
+        env:
+          REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+        run: |
+          COMMIT_SHA=$(echo $GITHUB_SHA | cut -c1-7)
+          IMAGE_TAG=${ENVIRONMENT}-${COMMIT_SHA}
+          docker build -t $REGISTRY/$REPOSITORY:$IMAGE_TAG .
+          docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
+          echo "image_tag=$IMAGE_TAG" >> $GITHUB_OUTPUT
+          echo "image_uri=$REGISTRY/$REPOSITORY:$IMAGE_TAG" >> $GITHUB_OUTPUT
+
+  deploy-ssh:
+    runs-on: ubuntu-latest
+    needs: build-ecr
+    steps:
+      - name: Deploy to EC2 via SSH
+        env:
+          IMAGE_TAG: ${{ needs.build-ecr.outputs.image_tag }}
+          IMAGE_URI: ${{ needs.build-ecr.outputs.image_uri }}
+          REGISTRY: ${{ needs.build-ecr.outputs.registry }}
+          INSTANCE_KEY: ${{ secrets.INSTANCE_KEY }}
+          INSTANCE_IP: ${{ secrets.INSTANCE_IP_DEV }}
+          AWS_REGION: ${{ env.AWS_REGION }}
+        run: |
+          echo $IMAGE_URI
+          echo "$INSTANCE_KEY" > key.pem
+          chmod 400 key.pem
+          ssh -i key.pem -o StrictHostKeyChecking=no ec2-user@$INSTANCE_IP << EOF
+            aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $REGISTRY
+            echo "baixando imagem $IMAGE_TAG"
+            docker pull $IMAGE_URI
+            echo "parando container antigo e iniciando novo"
+            docker stop site || true
+            docker rm site || true
+            echo "iniciando container novo com a imagem $IMAGE_TAG"
+            docker run -d -p 80:80 --restart unless-stopped --name site $IMAGE_URI
+            docker ps
+            echo "deploy finalizado"
+          EOF
+          rm key.pem

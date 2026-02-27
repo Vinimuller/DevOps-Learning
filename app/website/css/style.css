@@ -1,0 +1,370 @@
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --honda-red: #CC0000;
+    --honda-red-dark: #990000;
+    --honda-red-light: #FF2222;
+    --dark-bg: #0e0e0e;
+    --darker-bg: #090909;
+    --light-text: #ffffff;
+    --gray-text: #c8c8c8;
+    --border-color: #2a2a2a;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: var(--dark-bg);
+    color: var(--light-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+    background: var(--darker-bg);
+    padding: 1rem 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 3px solid var(--honda-red);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-title {
+    color: var(--light-text);
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.honda-h {
+    display: inline-block;
+    background: var(--honda-red);
+    color: white;
+    width: 28px;
+    height: 28px;
+    line-height: 28px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 1rem;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    color: var(--gray-text);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+}
+
+.nav-link:hover {
+    color: var(--honda-red-light);
+}
+
+/* Container */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Hero */
+.hero {
+    background: linear-gradient(160deg, var(--darker-bg) 0%, #1a0000 70%, #220000 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23CC0000" stroke-width="0.4" opacity="0.2"/></pattern></defs><rect width="100" height="100" fill="url(%23g)"/></svg>') repeat;
+    opacity: 0.35;
+}
+
+.hero .container {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-eyebrow {
+    font-size: 0.85rem;
+    letter-spacing: 0.4rem;
+    color: var(--honda-red-light);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    opacity: 0.9;
+}
+
+.hero-title {
+    font-size: 7rem;
+    font-weight: 900;
+    letter-spacing: 0.8rem;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #ffffff 30%, var(--honda-red-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    color: var(--gray-text);
+    letter-spacing: 0.15rem;
+    margin-bottom: 2.5rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+    padding: 13px 28px;
+    border: none;
+    border-radius: 3px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.btn.primary {
+    background: var(--honda-red);
+    color: white;
+}
+
+.btn.primary:hover {
+    background: var(--honda-red-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(204, 0, 0, 0.45);
+}
+
+.btn.secondary {
+    background: transparent;
+    color: var(--honda-red-light);
+    border: 2px solid var(--honda-red);
+}
+
+.btn.secondary:hover {
+    background: var(--honda-red);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Sections */
+.section {
+    padding: 6rem 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.section h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 0.6rem;
+    color: var(--honda-red-light);
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--gray-text);
+    font-size: 0.95rem;
+    letter-spacing: 0.05rem;
+    margin-bottom: 3rem;
+    opacity: 0.8;
+}
+
+/* Race car display */
+.racecar-wrapper {
+    background: var(--darker-bg);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--honda-red);
+    border-radius: 4px;
+    padding: 2.5rem 2rem 1.5rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.racecar-wrapper::before {
+    content: 'RACE SPEC';
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--honda-red);
+    opacity: 0.7;
+    font-weight: 700;
+}
+
+.racecar-svg {
+    width: 100%;
+    max-width: 720px;
+    display: block;
+    margin: 0 auto;
+}
+
+.racecar-caption {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--gray-text);
+    letter-spacing: 0.1rem;
+    margin-top: 1rem;
+    opacity: 0.7;
+    text-transform: uppercase;
+}
+
+/* Card Grid */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.8rem;
+    margin-top: 2rem;
+}
+
+.card-grid.two-col {
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+}
+
+.card {
+    background: var(--darker-bg);
+    padding: 2rem;
+    border-radius: 3px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.55s ease forwards;
+    opacity: 0;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--honda-red-dark), var(--honda-red-light));
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--honda-red-dark);
+    box-shadow: 0 12px 30px rgba(204, 0, 0, 0.18);
+}
+
+.card h3 {
+    color: var(--honda-red-light);
+    margin-bottom: 0.85rem;
+    font-size: 1.1rem;
+    letter-spacing: 0.03rem;
+}
+
+.card p {
+    color: var(--gray-text);
+    line-height: 1.75;
+    font-size: 0.95rem;
+}
+
+.card small {
+    color: #888;
+    font-size: 0.8rem;
+}
+
+/* Footer */
+.footer {
+    background: var(--darker-bg);
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: var(--gray-text);
+}
+
+.footer-small {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.05rem;
+    opacity: 0.75;
+}
+
+.status-badge {
+    background: var(--honda-red);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .hero-title {
+        font-size: 4rem;
+        letter-spacing: 0.4rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 220px;
+    }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.15s; }
+.card:nth-child(3) { animation-delay: 0.25s; }
+.card:nth-child(4) { animation-delay: 0.35s; }

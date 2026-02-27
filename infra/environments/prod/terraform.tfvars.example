@@ -1,0 +1,6 @@
+ami                 = "ami-xxxxxxxxxxxxxxxxx"
+instance_type       = "t2.micro"
+instance_name       = "your-instance-name"
+key_name            = "your-key-pair-name"
+ecr_repository_name = "your-ecr-repo-name-prod"
+tag_project         = "your-project-name"

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Honda Fit 2011 — Small Outside. Big Inside. Somehow.</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="nav-title"><span class="honda-h">H</span> Fit GE8</h1>
+                <div class="nav-menu">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#racecar" class="nav-link">Race Car</a>
+                    <a href="#facts" class="nav-link">Wild Facts</a>
+                    <a href="#tuning" class="nav-link">Tuning</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section id="home" class="hero">
+            <div class="container">
+                <p class="hero-eyebrow">2011 · GE8 · 1.5L i-VTEC</p>
+                <h1 class="hero-title">HONDA FIT</h1>
+                <p class="hero-subtitle">Small Outside. Big Inside. Somehow.</p>
+                <div class="hero-buttons">
+                    <button class="btn primary" onclick="scrollToFacts()">Wild Facts</button>
+                    <button class="btn secondary" onclick="vtecStatus()">VTEC Status</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RACE CAR SECTION -->
+        <section id="racecar" class="section">
+            <div class="container">
+                <h2>🏁 Magic Seat Racing Team</h2>
+                <p class="section-subtitle">2011 Honda Fit GE8 — Super Taikyu ST-5 spec build</p>
+
+                <!-- Inline SVG race car -->
+                <div class="racecar-wrapper">
+                    <svg viewBox="0 0 620 210" xmlns="http://www.w3.org/2000/svg" class="racecar-svg" role="img" aria-label="Tuned Honda Fit GE8 race car">
+
+                        <!-- Speed lines -->
+                        <line x1="0"  y1="118" x2="62" y2="118" stroke="#CC0000" stroke-width="2.5" opacity="0.6"/>
+                        <line x1="0"  y1="130" x2="55" y2="130" stroke="#CC0000" stroke-width="1.5" opacity="0.4"/>
+                        <line x1="0"  y1="142" x2="60" y2="142" stroke="#CC0000" stroke-width="1"   opacity="0.3"/>
+
+                        <!-- Ground shadow -->
+                        <ellipse cx="300" cy="196" rx="240" ry="9" fill="rgba(0,0,0,0.5)"/>
+
+                        <!-- Main body -->
+                        <path d="M 78,180
+                                 L 74,163
+                                 L 74,150 Q 74,140 86,135
+                                 L 116,124
+                                 L 138,97
+                                 L 188,91
+                                 L 435,89
+                                 Q 460,89 478,108
+                                 L 502,132 Q 514,142 516,155
+                                 L 516,180 Z"
+                              fill="#CC0000" stroke="#990000" stroke-width="1.5"/>
+
+                        <!-- White side stripe -->
+                        <path d="M 74,150 L 516,150 L 516,158 L 74,158 Z" fill="white" opacity="0.9"/>
+
+                        <!-- Lower body panel (darker red) -->
+                        <path d="M 162,158 L 430,158 L 430,180 L 162,180 Z" fill="#aa0000"/>
+
+                        <!-- Side skirt -->
+                        <rect x="162" y="173" width="268" height="9" fill="#880000" rx="2"/>
+
+                        <!-- Windshield -->
+                        <path d="M 142,99 L 120,124 L 188,124 L 198,95 Z" fill="#111111"/>
+                        <!-- Side windows -->
+                        <path d="M 200,93 L 190,124 L 432,124 L 437,91 Z" fill="#111111"/>
+                        <!-- Rear glass -->
+                        <path d="M 439,91 L 434,124 L 472,128 L 474,110 Z" fill="#111111" opacity="0.85"/>
+
+                        <!-- A-pillar / roof trim -->
+                        <path d="M 138,97 L 145,100 L 145,91 L 190,91" fill="none" stroke="#990000" stroke-width="2"/>
+
+                        <!-- Door seam -->
+                        <line x1="308" y1="124" x2="308" y2="180" stroke="#990000" stroke-width="1.5"/>
+
+                        <!-- Race number -->
+                        <text x="222" y="174" font-family="Arial Black,Impact,sans-serif" font-size="28" font-weight="900" fill="white" letter-spacing="-1">11</text>
+
+                        <!-- Team name -->
+                        <text x="322" y="164" font-family="Arial,sans-serif" font-size="9" fill="white" opacity="0.85" letter-spacing="1">MAGIC SEAT RACING</text>
+                        <text x="322" y="176" font-family="Arial,sans-serif" font-size="7.5" fill="white" opacity="0.6">VTEC · GE8 · ST-5</text>
+
+                        <!-- Honda H badge (front) -->
+                        <circle cx="90" cy="147" r="9" fill="#CC0000" stroke="white" stroke-width="2"/>
+                        <text x="85" y="151" font-family="Arial Black,sans-serif" font-size="9" font-weight="900" fill="white">H</text>
+
+                        <!-- Front lights -->
+                        <path d="M 76,135 L 96,129 L 100,138 L 80,143 Z" fill="#FFFFBB" opacity="0.95"/>
+                        <!-- Front DRL -->
+                        <rect x="75" y="149" width="13" height="3" fill="#FFFFBB" rx="1"/>
+
+                        <!-- Front bumper / splitter -->
+                        <path d="M 74,150 L 58,156 L 58,168 L 74,168 Z" fill="#880000"/>
+                        <rect x="50" y="174" width="28" height="5" fill="#CC0000" rx="1"/>
+                        <!-- Splitter fins -->
+                        <line x1="55" y1="174" x2="55" y2="179" stroke="#770000" stroke-width="2"/>
+                        <line x1="62" y1="174" x2="62" y2="179" stroke="#770000" stroke-width="2"/>
+                        <line x1="69" y1="174" x2="69" y2="179" stroke="#770000" stroke-width="2"/>
+
+                        <!-- Rear bumper / diffuser -->
+                        <path d="M 516,155 L 532,160 L 532,172 L 516,172 Z" fill="#880000"/>
+                        <rect x="519" y="173" width="22" height="5" fill="#880000" rx="1"/>
+                        <!-- Diffuser vents -->
+                        <line x1="524" y1="173" x2="524" y2="178" stroke="#660000" stroke-width="2"/>
+                        <line x1="530" y1="173" x2="530" y2="178" stroke="#660000" stroke-width="2"/>
+                        <line x1="536" y1="173" x2="536" y2="178" stroke="#660000" stroke-width="2"/>
+
+                        <!-- Rear lights -->
+                        <path d="M 503,135 L 516,140 L 514,158 L 501,152 Z" fill="#FF2200" opacity="0.95"/>
+                        <rect x="504" y="149" width="11" height="3" fill="#FF5500" rx="1"/>
+
+                        <!-- Exhaust -->
+                        <ellipse cx="528" cy="180" rx="6" ry="4" fill="#333" stroke="#555" stroke-width="1"/>
+                        <ellipse cx="528" cy="180" rx="4" ry="2.5" fill="#111"/>
+
+                        <!-- WING / SPOILER -->
+                        <rect x="462" y="82" width="70" height="6" fill="#CC0000" rx="2"/>
+                        <rect x="472" y="88" width="5" height="12" fill="#CC0000"/>
+                        <rect x="518" y="88" width="5" height="12" fill="#CC0000"/>
+                        <!-- Wing endplates -->
+                        <rect x="466" y="82" width="5" height="12" fill="#880000" rx="1"/>
+                        <rect x="527" y="82" width="5" height="12" fill="#880000" rx="1"/>
+
+                        <!-- FRONT WHEEL -->
+                        <!-- Wheel arch -->
+                        <path d="M 108,178 Q 108,146 148,146 Q 188,146 188,178" fill="#990000" stroke="#111" stroke-width="3"/>
+                        <!-- Tire -->
+                        <circle cx="148" cy="181" r="33" fill="#111" stroke="#222" stroke-width="2"/>
+                        <!-- Rim -->
+                        <circle cx="148" cy="181" r="24" fill="#1a1a1a"/>
+                        <circle cx="148" cy="181" r="14" fill="#888"/>
+                        <!-- Spokes (5-spoke) -->
+                        <line x1="148" y1="167" x2="148" y2="195" stroke="#666" stroke-width="3"/>
+                        <line x1="134" y1="181" x2="162" y2="181" stroke="#666" stroke-width="3"/>
+                        <line x1="138" y1="170" x2="158" y2="192" stroke="#666" stroke-width="2.5"/>
+                        <line x1="158" y1="170" x2="138" y2="192" stroke="#666" stroke-width="2.5"/>
+                        <circle cx="148" cy="181" r="5" fill="#CC0000"/>
+                        <!-- Brake disc glow -->
+                        <circle cx="148" cy="181" r="11" fill="none" stroke="#884400" stroke-width="1.5" opacity="0.5"/>
+
+                        <!-- REAR WHEEL -->
+                        <!-- Wheel arch -->
+                        <path d="M 430,178 Q 430,146 468,146 Q 506,146 506,178" fill="#990000" stroke="#111" stroke-width="3"/>
+                        <!-- Tire -->
+                        <circle cx="468" cy="181" r="33" fill="#111" stroke="#222" stroke-width="2"/>
+                        <!-- Rim -->
+                        <circle cx="468" cy="181" r="24" fill="#1a1a1a"/>
+                        <circle cx="468" cy="181" r="14" fill="#888"/>
+                        <!-- Spokes -->
+                        <line x1="468" y1="167" x2="468" y2="195" stroke="#666" stroke-width="3"/>
+                        <line x1="454" y1="181" x2="482" y2="181" stroke="#666" stroke-width="3"/>
+                        <line x1="458" y1="170" x2="478" y2="192" stroke="#666" stroke-width="2.5"/>
+                        <line x1="478" y1="170" x2="458" y2="192" stroke="#666" stroke-width="2.5"/>
+                        <circle cx="468" cy="181" r="5" fill="#CC0000"/>
+                        <circle cx="468" cy="181" r="11" fill="none" stroke="#884400" stroke-width="1.5" opacity="0.5"/>
+
+                        <!-- Lowered coilover hint -->
+                        <line x1="148" y1="146" x2="148" y2="136" stroke="#888" stroke-width="2"/>
+                        <line x1="468" y1="146" x2="468" y2="136" stroke="#888" stroke-width="2"/>
+
+                    </svg>
+                    <p class="racecar-caption">Honda Fit GE8 · Magic Seat Racing · ST-5 Endurance Build · 2011</p>
+                </div>
+
+                <div class="card-grid two-col">
+                    <div class="card">
+                        <h3>🔧 Build Spec</h3>
+                        <p>Coilover suspension, Spoon Sports roll cage, N1 endurance brake pads, Advan RS-III 15x7, Enkei center caps, Cusco strut bar. And somehow, the Magic Seat still works.</p>
+                    </div>
+                    <div class="card">
+                        <h3>🏆 Why Race a Fit?</h3>
+                        <p>Honda Fit has competed in Super Taikyu ST-5 class in Japan since the GD generation. Lightweight, front-wheel drive, i-VTEC at 5800rpm — it's annoying and wonderful to race against.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WILD FACTS -->
+        <section id="facts" class="section">
+            <div class="container">
+                <h2>🤯 Wild Facts About the Fit</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>🪑 The Magic Seat</h3>
+                        <p>The rear seats fold in 4 different configurations: Normal, Tall Mode (upright back, deep floor), Long Mode (flat load floor), and Refresh Mode (lean back for a nap, apparently). Honda engineers did not sleep.</p>
+                    </div>
+                    <div class="card">
+                        <h3>⛽ Your Fuel Tank Is Under Your Seat</h3>
+                        <p>Honda moved the fuel tank under the front seats instead of the rear axle. This freed up the rear floor and made the Magic Seat possible. You are literally sitting on your fuel at all times.</p>
+                    </div>
+                    <div class="card">
+                        <h3>🏄 Fits a Surfboard. Seriously.</h3>
+                        <p>With the rear seats in Long Mode, a 2011 Fit can fit a 6-foot surfboard inside with the hatch closed. It is smaller than a Toyota Corolla outside and larger than a Corolla inside. Physics is optional.</p>
+                    </div>
+                    <div class="card">
+                        <h3>⚡ VTEC Kicks In at 5800rpm</h3>
+                        <p>The GE8 gets the 1.5L i-VTEC (L15A7) making 117hp. Below 5800rpm it is a sensible economy car. Above 5800rpm the high-lift cam profile engages and you suddenly remember you are having fun.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TUNING -->
+        <section id="tuning" class="section">
+            <div class="container">
+                <h2>🔩 Tuner's Corner</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>📉 Suspension: Lower = Better*</h3>
+                        <p>KW V1 or Tein S-Tech springs are the entry-level move. Coilovers (Tein Flex, KW V3, BC Racing BR) if you mean business. Target: 3 fingers of clearance. <br><small>* lower is better until you hit that parking garage ramp</small></p>
+                    </div>
+                    <div class="card">
+                        <h3>💿 Wheels: 15" or Nothing</h3>
+                        <p>ET25-35, 6.5-7" wide. Classic picks: Enkei RPF1 15x7, Rota Slipstream 15x7, Volk TE37 if you are serious. Offset matters. You have been warned.</p>
+                    </div>
+                    <div class="card">
+                        <h3>🧠 Engine: Respect the i-VTEC</h3>
+                        <p>Short-ram intake, Skunk2 header, high-flow cat, Hondata FlashPro. That's it. You don't need a turbo. The VTEC is the turbo. Okay you can add a turbo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Honda Fit Fan Page &mdash; "VTEC kicked in, bro"</p>
+            <p class="footer-small" id="magic-seat-status">Magic Seat status: <span class="status-badge">engaged</span></p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

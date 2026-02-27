@@ -1,0 +1,81 @@
+name: Terraform Infra | Dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Run terraform apply?'
+        required: true
+        default: 'false'
+        type: choice
+        options:
+          - true
+          - false
+
+      plan_destroy:
+        description: 'Plan destroy?'
+        required: true
+        default: 'false'
+        type: choice
+        options:
+          - true
+          - false
+
+      destroy:
+        description: 'Run terraform destroy?'
+        required: true
+        default: 'false'
+        type: choice
+        options:
+          - true
+          - false
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  terraform:
+    name: Terraform Dev
+    runs-on: ubuntu-latest
+    env:
+      # ARN of the IAM Role created in the terraform's bootstrap module, which allows GitHub Actions to create AWS resources
+      ROLE_ARN: ${{ secrets.AWS_INFRA_ROLE_ARN }}
+      AWS_REGION: "us-east-1"
+      WORKING_DIR: "infra/environments/dev"
+    defaults:
+      run:
+        working-directory: ${{ env.WORKING_DIR }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5.0.0
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4.3.1
+        with:
+          role-to-assume: ${{env.ROLE_ARN}}
+          aws-region: ${{env.AWS_REGION}}
+
+      - name: HashiCorp - Setup Terraform
+        uses: hashicorp/setup-terraform@v3.1.2
+
+      - name: Terraform Init
+        run: terraform init
+
+      - name: Terraform Validate
+        run: terraform validate
+
+      - name: Terraform Plan
+        run: terraform plan -out=tfplan
+
+      - name: Terraform Apply
+        run: terraform apply -auto-approve tfplan
+        if: github.event.inputs.apply == 'true'
+
+      - name: Plan Destroy
+        run: terraform plan -destroy -out=tfplandestroy
+        if: github.event.inputs.plan_destroy == 'true'
+
+      - name: Terraform Destroy
+        run: terraform apply -destroy -auto-approve tfplandestroy
+        if: github.event.inputs.destroy == 'true'
